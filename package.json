@@ -1,0 +1,14 @@
+{
+  "name": "fida-candy-cookies",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web pemesanan PO Fida Candy & Cookies (Firebase realtime).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
+

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin — Fida Candy & Cookies</title>
+    <link rel="icon" href="./assets/logo.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="./index.html">
+          <img src="./assets/logo.png" alt="Logo Fida Candy & Cookies" />
+          <div class="brand-title">
+            <strong>Admin Panel</strong>
+            <span>Update stok & gambar</span>
+          </div>
+        </a>
+        <nav class="nav">
+          <a class="btn btn-ghost" href="./index.html">Kembali ke Order</a>
+          <button class="btn btn-primary" id="logoutBtn" style="display:none;">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-card">
+          <h1>Halaman Admin</h1>
+          <p class="muted">Akses dibatasi — customer tidak bisa masuk tanpa login.</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card" id="loginCard">
+          <div class="card-header">
+            <h2>Login Admin</h2>
+          </div>
+          <div class="card-body">
+            <form id="loginForm">
+              <div class="field">
+                <label for="user">Username</label>
+                <input id="user" name="user" type="text" autocomplete="username" placeholder="contoh: fidacookies (atau email)" required />
+              </div>
+              <div class="field">
+                <label for="pass">Password</label>
+                <input id="pass" name="pass" type="password" autocomplete="current-password" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Masuk</button>
+              <div id="loginMsg" style="margin-top:10px;"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card" id="adminCard" style="display:none;">
+          <div class="card-header">
+            <h2>Kelola Produk</h2>
+            <div class="pill">Upload gambar + update stok</div>
+          </div>
+          <div class="card-body">
+            <div class="notice">
+              Tips: gunakan foto produk (rasio 1:1) agar tampilan rapi.
+            </div>
+            <div style="height:12px;"></div>
+            <div class="section-title" style="margin-top:0;">Tambah Menu / Produk <span class="pill">baru</span></div>
+            <form id="addProductForm">
+              <div class="row">
+                <div class="field">
+                  <label for="pCategory">Kategori</label>
+                  <input id="pCategory" name="pCategory" type="text" placeholder="Contoh: Cookies (Kue kering)" required />
+                </div>
+                <div class="field">
+                  <label for="pName">Nama Produk</label>
+                  <input id="pName" name="pName" type="text" placeholder="Contoh: Nastar" required />
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="pPrice">Harga (Rp)</label>
+                  <input id="pPrice" name="pPrice" type="number" min="0" step="1000" placeholder="Contoh: 50000" required />
+                </div>
+                <div class="field">
+                  <label for="pStock">Stok</label>
+                  <input id="pStock" name="pStock" type="number" min="0" step="1" value="0" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="pImage">Gambar (opsional)</label>
+                <input id="pImage" name="pImage" type="file" accept="image/*" />
+              </div>
+              <button class="btn btn-primary" type="submit">Tambah Produk</button>
+              <div id="addProductMsg" style="margin-top:10px;"></div>
+            </form>
+
+            <hr style="border:0;border-top:1px solid rgba(0,0,0,.08); margin:14px 0;" />
+
+            <div id="productsAdmin"></div>
+            <div style="display:flex; gap:10px; margin-top:12px;">
+              <button class="btn btn-primary" id="saveProductsBtn" type="button">Simpan Perubahan</button>
+              <button class="btn btn-ghost" id="resetSeedBtn" type="button">Reset Produk (Seed)</button>
+            </div>
+            <div id="productsMsg" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="businessCard" style="margin-bottom: 24px; display:none;">
+        <div class="card-header">
+          <h2>Pengaturan Toko</h2>
+          <div class="pill">Logo • Transfer • Footer</div>
+        </div>
+        <div class="card-body">
+          <form id="businessForm">
+            <div class="row">
+              <div class="field">
+                <label for="storeName">Nama toko</label>
+                <input id="storeName" name="storeName" type="text" placeholder="Fida Candy & Cookies" />
+              </div>
+              <div class="field">
+                <label for="storeLogo">Upload logo</label>
+                <input id="storeLogo" name="storeLogo" type="file" accept="image/*" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="transferNumber">Nomor transfer</label>
+                <input id="transferNumber" name="transferNumber" type="text" placeholder="Contoh: 1234567890" />
+              </div>
+              <div class="field">
+                <label for="transferName">Atas nama rekening</label>
+                <input id="transferName" name="transferName" type="text" placeholder="Contoh: Fida Candy & Cookies" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="storeAddress">Alamat toko</label>
+              <textarea id="storeAddress" name="storeAddress" placeholder="Alamat lengkap toko"></textarea>
+            </div>
+            <div class="field">
+              <label for="copyrightText">Copyright footer</label>
+              <input id="copyrightText" name="copyrightText" type="text" placeholder="© 2026 rel_drian" />
+            </div>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-primary" type="submit">Simpan Pengaturan</button>
+              <img id="logoPreview" class="img-mini" src="./assets/logo.png" alt="Preview logo" />
+            </div>
+            <div id="businessMsg" style="margin-top:10px;"></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="card" id="promoCard" style="margin-bottom: 24px; display:none;">
+        <div class="card-header">
+          <h2>Iklan Foto Produk</h2>
+          <div class="pill">Slider promo</div>
+        </div>
+        <div class="card-body">
+          <div class="notice">
+            Foto yang diunggah di sini akan tampil sebagai iklan produk bergulir ke samping di halaman customer.
+          </div>
+          <div style="height:12px;"></div>
+          <form id="promoForm">
+            <div class="row">
+              <div class="field">
+                <label for="promoTitle">Judul promo</label>
+                <input id="promoTitle" name="promoTitle" type="text" placeholder="Contoh: Best Seller Minggu Ini" required />
+              </div>
+              <div class="field">
+                <label for="promoCaption">Teks singkat</label>
+                <input id="promoCaption" name="promoCaption" type="text" placeholder="Contoh: Fresh from oven, siap pre-order" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="promoImage">Foto produk promo</label>
+              <input id="promoImage" name="promoImage" type="file" accept="image/*" required />
+            </div>
+            <button class="btn btn-primary" type="submit">Tambah Iklan</button>
+            <div id="promoMsg" style="margin-top:10px;"></div>
+          </form>
+          <hr style="border:0;border-top:1px solid rgba(0,0,0,.08); margin:14px 0;" />
+          <div id="promoAdminList"></div>
+        </div>
+      </section>
+
+      <section class="card" id="adminUsersCard" style="margin-bottom: 24px; display:none;">
+        <div class="card-header">
+          <h2>Kelola Admin</h2>
+          <div class="pill">Tambah akun</div>
+        </div>
+        <div class="card-body">
+          <div class="notice">
+            Anda bisa menambah username & password admin baru. (Untuk Firebase: pastikan Authentication Email/Password aktif.)
+          </div>
+          <div style="height:10px;"></div>
+          <form id="addAdminForm">
+            <div class="row">
+              <div class="field">
+                <label for="aUser">Username baru</label>
+                <input id="aUser" name="aUser" type="text" placeholder="contoh: hafid (tanpa @admin.local)" required />
+              </div>
+              <div class="field">
+                <label for="aPass">Password baru</label>
+                <input id="aPass" name="aPass" type="password" placeholder="min 6 karakter" required />
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Tambah Admin</button>
+            <div id="addAdminMsg" style="margin-top:10px;"></div>
+          </form>
+          <div class="hint" style="margin-top:10px;">
+            Catatan: username akan dipetakan menjadi email: <strong>username@admin.local</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="ordersCard" style="margin-bottom: 24px; display:none;">
+        <div class="card-header">
+          <h2>Daftar Order Masuk</h2>
+          <div class="pill">Tersimpan di browser</div>
+        </div>
+        <div class="card-body">
+          <div id="ordersArea"></div>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <button class="btn btn-ghost" id="exportBtn" type="button">Export JSON</button>
+            <button class="btn btn-danger" id="clearOrdersBtn" type="button">Hapus Semua Order</button>
+          </div>
+          <div id="ordersMsg" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <div class="footer">
+        <div class="container">
+          Admin Panel • © Fida Candy & Cookies
+        </div>
+      </div>
+    </main>
+
+    <script src="./common.js"></script>
+    <script type="module" src="./admin.js"></script>
+  </body>
+</html>
